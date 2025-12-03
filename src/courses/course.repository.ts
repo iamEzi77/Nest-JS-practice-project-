@@ -33,4 +33,8 @@ export class CoursesRepository {
     });
     return createCourses;
   }
+
+  async CourseEnrolled(@Body() body:CreateCoursesDTO ){
+    
+  }
 }
