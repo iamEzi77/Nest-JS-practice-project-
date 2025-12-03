@@ -14,15 +14,15 @@ import * as bcrypt from 'bcryptjs';
 @Injectable()
 export class userRepository {
   async findAll(): Promise<User[]> {
-   try {
-    const user = await prisma.user.findMany();
-    if (!user){
-      throw new NotFoundException(" data Fetching Failed")
+    try {
+      const user = await prisma.user.findMany();
+      if (!user) {
+        throw new NotFoundException(" data Fetching Failed")
+      }
+      return user;
+    } catch {
+      throw new BadRequestException()
     }
-    return user;
-  }catch{
-    throw new BadRequestException()
-  }
   }
 
   async createUser(@Body() body: CreateUserDto): Promise<User> {

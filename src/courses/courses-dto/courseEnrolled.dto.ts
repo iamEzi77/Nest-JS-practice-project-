@@ -1,10 +1,17 @@
-import { IsInt, IsString } from "class-validator";
+import { IsArray, IsInt, IsOptional, IsString } from "class-validator";
 
-export class CourseEnrolledDTO{
+export class CourseEnrolledDTO {
+    @IsOptional()
     @IsString()
-    CourseCode:string
+    CourseCode?: string
 
     @IsInt()
-    studentId:Number
+    studentId: number
+    @IsArray()
+    @IsString({ each: true })
+    courseEnrolled: string[]
+    @IsArray()
+    @IsString({ each: true })
+    courseDisEnrolled: string[]
 
 }
